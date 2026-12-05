@@ -28,3 +28,16 @@ def test_backup_sb37():
     assert job.first_failure.name == "COMPRESS"
     assert job.first_failure.abend_code == "SB37"
     assert "IEC030I" in job.messages
+
+def test_max_rc():
+    job = parse_job_log_file(DATA / "PAYROLL01_joblog.txt")
+    assert job.max_rc == 4 
+
+def test_billing_s322():
+    job = parse_job_log_file(DATA / "BILLMTH_joblog.txt")
+    assert job.job_name == "BILLMTH"
+    assert job.status == "ABEND"
+    assert job.first_failure.name == "CALCBILL"
+    assert job.first_failure.abend_code == "S322"
+    assert job.first_failure.cpu_minutes == 30.0
+    assert job.failing_module == "BILLCALC"

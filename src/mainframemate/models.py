@@ -41,5 +41,9 @@ class JobRun(BaseModel):
         return "OK" if worst <= 4 else f"RC={worst}"
 
     @property
+    def max_rc(self) -> int:
+        return max((s.return_code for s in self.steps if s.return_code is not None), default=0)
+
+    @property
     def first_failure(self) -> JobStep | None:
         return next((s for s in self.steps if s.failed), None)
